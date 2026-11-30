@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPG Maker MZ IconSet Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              950: '#090b10',
+              900: '#0f1219',
+              850: '#151923',
+              800: '#1c2230',
+              700: '#283042',
+              600: '#38435c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Crisp pixel art rendering */
+    canvas {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Transparency checkerboard pattern */
+    .checkerboard {
+      background-color: #181c26;
+      background-image: 
+        linear-gradient(45deg, #232938 25%, transparent 25%), 
+        linear-gradient(-45deg, #232938 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #232938 75%), 
+        linear-gradient(-45deg, transparent 75%, #232938 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    .checkerboard-dark {
+      background-color: #0d1017;
+    }
+
+    /* Prominent, high-visibility scrollbars for large IconSet previews */
+    ::-webkit-scrollbar {
+      width: 11px;
+      height: 11px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1017;
+      border-left: 1px solid #1c2230;
+      border-top: 1px solid #1c2230;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #38435c;
+      border-radius: 6px;
+      border: 2px solid #0d1017;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366f1;
+    }
+    ::-webkit-scrollbar-corner {
+      background: #0d1017;
+    }
+    .canvas-scroll-area {
+      scrollbar-width: auto;
+      scrollbar-color: #38435c #0d1017;
+    }
+  </style>
+</head>
+<body class="bg-studio-950 text-slate-200 font-sans antialiased h-screen flex flex-col overflow-hidden select-none">
+
+  <!-- Top Navigation & Sheet Toolbar -->
+  <header class="bg-studio-900 border-b border-studio-700/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+    <!-- Brand -->
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 border border-indigo-400/30">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-bold text-sm sm:text-base tracking-tight text-white">RPG Maker MZ IconSet Studio</h1>
+          <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">512px · 32×32</span>
+          <!-- Auto-save Cache Status Pill -->
+          <span id="cacheStatusBadge" class="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 transition" title="Progress automatically saved to browser cache">
+            <span id="cacheStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="cacheStatusText">Cache Ready</span>
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-400 hidden md:block">16-Column Sheet Editor &amp; Auto-32×32 Pixel Converter</p>
+      </div>
+    </div>
+
+    <!-- Primary Sheet Actions -->
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Load Existing IconSet.png -->
+      <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-200 text-xs font-medium border border-studio-600/70 transition shadow-sm" title="Upload an existing RPG Maker MZ IconSet.png">
+        <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+        </svg>
+        <span>Open IconSet.png</span>
+        <input type="file" id="baseSheetInput" accept="image/png,image/webp,image/jpeg" class="hidden" />
+      </label>
+
+      <!-- Sample Starter Sheet -->
+      <button id="btnLoadSample" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-300 text-xs font-medium border border-studio-700 transition" title="Load procedural RPG starter icons">
+        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+        <span class="hidden sm:inline">Sample Sheet</span>
+      </button>
+
+      <!-- New Blank Sheet -->
+      <button id="btnNewSheet" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-300 text-xs font-medium border border-studio-700 transition" title="Create a new blank IconSet">
+        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="hidden sm:inline">New Blank</span>
+      </button>
+
+      <!-- Clear Saved Cache -->
+      <button id="btnClearCache" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-studio-800 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 text-xs font-medium border border-studio-700 hover:border-rose-500/40 transition" title="Clear browser cache and reset workspace">
+        <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+        </svg>
+        <span class="hidden xl:inline">Reset Cache</span>
+      </button>
+
+      <div class="h-5 w-px bg-studio-700 mx-0.5 hidden sm:block"></div>
+
+      <!-- Undo / Redo -->
+      <div class="inline-flex rounded-lg bg-studio-800 border border-studio-700 p-0.5">
+        <button id="btnUndo" disabled class="p-1.5 rounded-md text-slate-300 hover:bg-studio-700 disabled:opacity-35 disabled:pointer-events-none transition" title="Undo (Ctrl+Z)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+          </svg>
+        </button>
+        <button id="btnRedo" disabled class="p-1.5 rounded-md text-slate-300 hover:bg-studio-700 disabled:opacity-35 disabled:pointer-events-none transition" title="Redo (Ctrl+Y)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Export IconSet.png -->
+      <button id="btnExportSheet" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/25 border border-indigo-400/30 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>Export IconSet.png</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Split -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- LEFT / MAIN PANEL: Canvas Workspace & Inspector Bar -->
+    <main class="flex-1 flex flex-col min-w-0 bg-studio-950 relative overflow-hidden">
+
+      <!-- Sticky Coordinate & View Controls Bar -->
+      <div class="bg-studio-900/95 backdrop-blur border-b border-studio-800 px-4 py-2 flex flex-nowrap items-center justify-between gap-3 shrink-0 z-10 overflow-x-auto">
+        <!-- Live Hover & Selection Telemetry (Fixed-width slots prevent layout shift) -->
+        <div class="flex items-center gap-2 text-xs font-mono shrink-0">
+          <div class="w-[215px] flex items-center gap-1.5 bg-studio-850 px-2.5 py-1 rounded-md border border-studio-700/80 shrink-0">
+            <span class="text-slate-400 shrink-0">SEL:</span>
+            <span id="statusSelectedId" class="text-indigo-400 font-bold tabular-nums w-[42px] shrink-0">#0</span>
+            <span id="statusSelectedCoords" class="text-slate-400 tabular-nums truncate">(R0, C0 · 0,0px)</span>
+          </div>
+
+          <div class="w-[155px] flex items-center gap-1.5 bg-studio-850 px-2.5 py-1 rounded-md border border-studio-700/80 shrink-0">
+            <span class="text-slate-400 shrink-0">HOVER:</span>
+            <span id="statusHoverId" class="text-emerald-400 font-semibold tabular-nums w-[42px] shrink-0">—</span>
+            <span id="statusHoverCoords" class="text-slate-500 tabular-nums truncate"></span>
+          </div>
+
+          <div class="hidden 2xl:flex items-center gap-1.5 text-[11px] text-slate-400 w-[235px] shrink-0">
+            <span class="shrink-0">Sheet:</span>
+            <span id="statusDimensions" class="text-slate-200 font-semibold tabular-nums truncate">512×512px (16 rows · 256 slots)</span>
+          </div>
+        </div>
+
+        <!-- Zoom & Display Toggles (Locked Right-Aligned Position) -->
+        <div class="flex flex-nowrap items-center gap-2 shrink-0 ml-auto">
+          <!-- Quick Jump to Slot ID / Row & Scroll Top/Bottom -->
+          <div class="inline-flex items-center bg-studio-850 rounded-md border border-studio-700/80 px-1.5 py-0.5 gap-1 shrink-0">
+            <label for="jumpIndexInput" class="text-[10px] font-mono text-slate-400">GO:</label>
+            <input id="jumpIndexInput" type="number" min="0" placeholder="#ID" class="w-12 bg-studio-950 border border-studio-700 rounded px-1.5 py-0.5 text-[11px] font-mono text-slate-200 focus:outline-none focus:border-indigo-500" title="Jump to Icon Index #ID (Enter)" />
+            <button id="btnJumpGo" class="px-1.5 py-0.5 rounded bg-studio-800 hover:bg-indigo-600 text-[10px] font-semibold text-slate-200 hover:text-white transition" title="Scroll to Icon Index">Go</button>
+            <div class="h-3.5 w-px bg-studio-700 mx-0.5"></div>
+            <button id="btnScrollTop" class="p-1 rounded text-slate-400 hover:text-white hover:bg-studio-700 transition" title="Scroll to Top of Sheet">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+              </svg>
+            </button>
+            <button id="btnScrollBottom" class="p-1 rounded text-slate-400 hover:text-white hover:bg-studio-700 transition" title="Scroll to Bottom of Sheet">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Grid Toggle -->
+          <button id="btnToggleGrid" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition shrink-0" title="Toggle 32x32 Grid Lines (G)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16M8 4v16M16 4v16" />
+            </svg>
+            <span>Grid</span>
+          </button>
+
+          <!-- Index Overlay Toggle -->
+          <button id="btnToggleNumbers" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-studio-800 text-slate-400 border border-studio-700 hover:text-slate-200 transition shrink-0" title="Show Slot ID Numbers (requires 2x+ zoom)">
+            <span class="font-mono font-bold text-[11px]">#ID</span>
+          </button>
+
+          <!-- Checkerboard Toggle -->
+          <button id="btnToggleChecker" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition shrink-0" title="Toggle Transparency Checkerboard">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+            </svg>
+          </button>
+
+          <!-- Zoom Selector -->
+          <div class="inline-flex items-center bg-studio-800 rounded-md border border-studio-700 p-0.5 text-xs font-mono shrink-0">
+            <button data-zoom="1" class="zoom-btn px-2 py-0.5 rounded text-slate-400 hover:text-white transition">1x</button>
+            <button data-zoom="2" class="zoom-btn px-2 py-0.5 rounded bg-indigo-600 text-white font-semibold transition">2x</button>
+            <button data-zoom="3" class="zoom-btn px-2 py-0.5 rounded text-slate-400 hover:text-white transition">3x</button>
+            <button data-zoom="4" class="zoom-btn px-2 py-0.5 rounded text-slate-400 hover:text-white transition">4x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Canvas Area (Vertical & Horizontal Scrollbars Always Available for Large Sheets) -->
+      <div id="canvasScrollContainer" class="canvas-scroll-area flex-1 min-h-0 overflow-auto p-6 flex flex-col items-center justify-start relative">
+        
+        <!-- Interactive Drag & Drop Hint Banner -->
+        <div id="swapModeBanner" class="hidden mb-3 px-4 py-2 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-medium flex items-center gap-2 shadow-lg">
+          <svg class="w-4 h-4 text-amber-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+          <span>Swap Mode Active: Click any target slot to swap with Slot #<span id="swapSourceLabel">0</span> (or press Esc to cancel).</span>
+          <button id="btnCancelSwap" class="ml-2 underline text-amber-300 hover:text-white">Cancel</button>
+        </div>
+
+        <!-- Canvas Wrapper (shrink-0 prevents flex compression so horizontal/vertical scrollbars work reliably at 2x-4x zoom) -->
+        <div id="canvasWrapper" class="relative shrink-0 shadow-2xl shadow-black/70 ring-1 ring-studio-700 rounded-sm overflow-hidden checkerboard transition-all">
+          <canvas id="displayCanvas" class="block cursor-crosshair"></canvas>
+          
+          <!-- Drag-over overlay for dropping external images directly onto the sheet -->
+          <div id="canvasDropOverlay" class="hidden absolute inset-0 bg-indigo-600/25 backdrop-blur-[1px] border-2 border-dashed border-indigo-400 flex items-center justify-center pointer-events-none">
+            <div class="bg-studio-900/95 px-4 py-2.5 rounded-xl border border-indigo-400/50 shadow-xl text-center">
+              <p class="text-sm font-semibold text-white">Drop image(s) to convert &amp; insert</p>
+              <p class="text-xs text-indigo-300 mt-0.5">Auto-resized to 32×32px</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Quick Row Controls -->
+        <div class="mt-4 mb-8 flex flex-wrap items-center justify-center gap-2">
+          <button id="btnAddRowBottom" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-studio-850 hover:bg-studio-800 text-slate-300 text-xs font-medium border border-studio-700 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            <span>Add Row (+16 Slots)</span>
+          </button>
+          <button id="btnRemoveBottomRow" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-studio-850 hover:bg-studio-800 text-slate-300 text-xs font-medium border border-studio-700 transition">
+            <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+            </svg>
+            <span>Remove Bottom Row</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Shortcuts Legend -->
+      <div class="bg-studio-900 border-t border-studio-800 px-4 py-1.5 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-3">
+          <span><kbd class="px-1.5 py-0.5 bg-studio-800 rounded border border-studio-700 font-mono text-[10px] text-slate-300">Click</kbd> Select Slot</span>
+          <span><kbd class="px-1.5 py-0.5 bg-studio-800 rounded border border-studio-700 font-mono text-[10px] text-slate-300">Drag</kbd> Swap Slots</span>
+          <span><kbd class="px-1.5 py-0.5 bg-studio-800 rounded border border-studio-700 font-mono text-[10px] text-slate-300">Del</kbd> Clear Slot</span>
+          <span><kbd class="px-1.5 py-0.5 bg-studio-800 rounded border border-studio-700 font-mono text-[10px] text-slate-300">Arrows</kbd> Navigate</span>
+        </div>
+        <div class="text-slate-500 font-mono text-[10px]">
+          RPG Maker MZ Format · RGBA PNG
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR: Inspector, Auto-32x32 Importer & Sheet Controls -->
+    <aside class="w-full lg:w-[370px] xl:w-[390px] bg-studio-900 border-t lg:border-t-0 lg:border-l border-studio-700/80 flex flex-col overflow-y-auto shrink-0 max-h-[48vh] lg:max-h-none">
+
+      <!-- SECTION 1: Selected Slot Inspector -->
+      <section class="p-4 border-b border-studio-800">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            Slot Inspector
+          </h2>
+          <span id="inspectorSlotStatus" class="text-[11px] font-mono px-2 py-0.5 rounded bg-studio-800 text-slate-400 border border-studio-700">Empty</span>
+        </div>
+
+        <div class="flex items-start gap-3.5">
+          <!-- 4x Magnified Slot Preview (128x128 display for 32x32 icon) -->
+          <div class="w-24 h-24 rounded-xl checkerboard border border-studio-600 flex items-center justify-center shrink-0 shadow-inner relative overflow-hidden">
+            <canvas id="slotPreviewCanvas" width="32" height="32" class="w-full h-full"></canvas>
+            <span class="absolute bottom-1 right-1 text-[9px] font-mono bg-black/70 text-slate-300 px-1 rounded">32×32</span>
+          </div>
+
+          <!-- Metadata & Escape Code Copy -->
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              <div class="bg-studio-850 p-2 rounded-lg border border-studio-800">
+                <div class="text-[10px] text-slate-400 uppercase">Icon Index</div>
+                <div id="inspectorIndex" class="font-mono font-bold text-base text-white">0</div>
+              </div>
+              <div class="bg-studio-850 p-2 rounded-lg border border-studio-800">
+                <div class="text-[10px] text-slate-400 uppercase">Grid Pos</div>
+                <div id="inspectorGridPos" class="font-mono font-semibold text-sm text-slate-200 mt-0.5">R0, C0</div>
+              </div>
+            </div>
+
+            <!-- Copy RPG Maker Escape Code \I[n] -->
+            <div class="flex items-center gap-1.5">
+              <div class="flex-1 bg-studio-950 border border-studio-700 rounded-lg px-2.5 py-1.5 font-mono text-xs text-indigo-300 flex items-center justify-between">
+                <span id="inspectorEscapeCode">\I[0]</span>
+                <span class="text-[10px] text-slate-500">Text Code</span>
+              </div>
+              <button id="btnCopyCode" class="px-2.5 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-200 text-xs font-medium border border-studio-600 transition shrink-0" title="Copy \I[id] escape code">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot Action Buttons -->
+        <div class="grid grid-cols-3 gap-2 mt-3">
+          <button id="btnSwapMode" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-200 text-xs font-medium border border-studio-700 transition" title="Swap selected slot with another slot">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+            <span>Swap</span>
+          </button>
+
+          <button id="btnExportSingle" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-200 text-xs font-medium border border-studio-700 transition" title="Download this single 32x32 icon as PNG">
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Save 32px</span>
+          </button>
+
+          <button id="btnClearSlot" class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-xs font-medium border border-rose-500/30 transition" title="Clear/Remove icon from selected slot (Delete)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span>Remove</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Auto-32x32 Image Importer & Converter -->
+      <section class="p-4 border-b border-studio-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Add Icon (Auto 32×32)
+          </h2>
+          <span class="text-[10px] text-slate-500">PNG · JPG · WEBP · SVG</span>
+        </div>
+
+        <!-- Dropzone -->
+        <label id="importDropzone" class="block cursor-pointer rounded-xl border-2 border-dashed border-studio-600 hover:border-indigo-500 bg-studio-850/70 hover:bg-studio-800/70 p-3.5 text-center transition group">
+          <div class="flex flex-col items-center justify-center gap-1">
+            <div class="w-8 h-8 rounded-lg bg-studio-800 group-hover:bg-indigo-500/20 flex items-center justify-center text-slate-400 group-hover:text-indigo-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <p class="text-xs font-medium text-slate-200">Click or drop image(s) here</p>
+            <p class="text-[11px] text-slate-400">Any size auto-converted to 32×32px</p>
+          </div>
+          <input type="file" id="iconImportInput" accept="image/*" multiple class="hidden" />
+        </label>
+
+        <!-- Conversion Settings -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <!-- Scaling Algorithm -->
+          <div>
+            <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Scaling Filter</label>
+            <select id="selectScaleMode" class="w-full bg-studio-850 border border-studio-700 rounded-lg px-2 py-1.5 text-slate-200 text-xs focus:outline-none focus:border-indigo-500">
+              <option value="nearest">Nearest (Pixel Art)</option>
+              <option value="smooth">Smooth (HD / Vector)</option>
+            </select>
+          </div>
+
+          <!-- Aspect Ratio Fit Mode -->
+          <div>
+            <label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">Aspect Fit</label>
+            <select id="selectFitMode" class="w-full bg-studio-850 border border-studio-700 rounded-lg px-2 py-1.5 text-slate-200 text-xs focus:outline-none focus:border-indigo-500">
+              <option value="contain">Contain (Pad)</option>
+              <option value="cover">Cover (Crop)</option>
+              <option value="stretch">Stretch (Fill)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Staged Converted Icons Preview Queue -->
+        <div id="stagedContainer" class="hidden space-y-2.5 pt-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-medium text-emerald-400">
+              <span id="stagedCount">0</span> icon(s) converted to 32×32:
+            </span>
+            <button id="btnClearStaged" class="text-[11px] text-slate-400 hover:text-rose-400 transition">Clear</button>
+          </div>
+
+          <!-- Grid of 32x32 converted previews -->
+          <div id="stagedPreviewGrid" class="flex flex-wrap gap-2 p-2 rounded-lg bg-studio-950 border border-studio-800 max-h-32 overflow-y-auto"></div>
+
+          <!-- Placement Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="btnPlaceAtSelected" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
+              <span>Insert at #<span id="btnPlaceTargetId">0</span></span>
+            </button>
+            <button id="btnAppendEmpty" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5" title="Place into the first empty slots (auto-adds rows if needed)">
+              <span>Append to Empty</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Row & Sheet Structure Management -->
+      <section class="p-4 space-y-2.5">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+          Row &amp; Sheet Structure
+        </h2>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button id="btnInsertRowAbove" class="px-2.5 py-2 rounded-lg bg-studio-850 hover:bg-studio-800 text-slate-200 font-medium border border-studio-700 transition text-left flex items-center gap-2">
+            <span class="text-indigo-400 font-bold">+</span>
+            <span>Insert Row Above</span>
+          </button>
+
+          <button id="btnDeleteSelectedRow" class="px-2.5 py-2 rounded-lg bg-studio-850 hover:bg-studio-800 text-slate-200 font-medium border border-studio-700 transition text-left flex items-center gap-2">
+            <span class="text-rose-400 font-bold">−</span>
+            <span>Delete Current Row</span>
+          </button>
+
+          <button id="btnAddRowSidebar" class="px-2.5 py-2 rounded-lg bg-studio-850 hover:bg-studio-800 text-slate-200 font-medium border border-studio-700 transition text-left flex items-center gap-2">
+            <span class="text-emerald-400 font-bold">+</span>
+            <span>Append Row (Bottom)</span>
+          </button>
+
+          <button id="btnTrimEmptyRows" class="px-2.5 py-2 rounded-lg bg-studio-850 hover:bg-studio-800 text-slate-200 font-medium border border-studio-700 transition text-left flex items-center gap-2" title="Remove trailing completely empty rows">
+            <span class="text-amber-400 font-bold">✂</span>
+            <span>Trim Empty Tail</span>
+          </button>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <!-- Custom Modal Dialog (Replaces alert/confirm) -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-studio-900 border border-studio-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="modalTitle" class="text-base font-bold text-white">Modal Title</h3>
+          <p id="modalDesc" class="text-xs text-slate-400 mt-1">Modal description goes here.</p>
+        </div>
+        <button id="modalCloseBtn" class="text-slate-400 hover:text-white p-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="space-y-3"></div>
+      <div id="modalFooter" class="flex items-center justify-end gap-2 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastContainer" class="fixed bottom-10 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * RPG Maker MZ IconSet Studio
+     * Core Specifications:
+     * - Fixed width: 512px (16 columns * 32px)
+     * - Dynamic height: rows * 32px
+     * - Index calculation: index = row * 16 + col
+     * - Persistence: IndexedDB (primary for large PNG blobs) + localStorage fallback
+     */
+
+    const COLS = 16;
+    const ICON_SIZE = 32;
+    const SHEET_WIDTH = COLS * ICON_SIZE; // 512px
+    const DB_NAME = 'RpgMakerMzIconSetStudioDB';
+    const DB_STORE = 'workspaceState';
+    const DB_KEY = 'autosave_v1';
+    const LS_FALLBACK_KEY = 'rmmz_iconset_autosave_v1';
+
+    // Application State
+    const state = {
+      rows: 16,                 // Default 16 rows = 512x512 (256 slots)
+      zoom: 2,                  // Display zoom multiplier (1, 2, 3, 4)
+      showGrid: true,           // Toggle 32x32 grid overlay
+      showNumbers: false,       // Toggle slot index numbers
+      showChecker: true,        // Toggle transparency checkerboard
+      selectedIndex: 0,         // Currently selected icon slot index
+      hoverIndex: null,         // Currently hovered icon slot index
+      isDraggingSlot: false,    // Dragging an existing slot on canvas
+      dragSourceIndex: null,    // Slot index where drag started
+      swapModeSource: null,     // Slot index when click-to-swap is active
+      stagedFiles: [],          // Raw File/Image objects uploaded for 32x32 conversion
+      stagedCanvases: [],       // Converted 32x32 offscreen canvases
+      undoStack: [],            // ImageData history stack
+      redoStack: []             // Redo stack
+    };
+
+    let autoSaveTimer = null;
+
+    // Offscreen Master Canvas (holds the true 1:1 RGBA pixel data without grid lines)
+    const masterCanvas = document.createElement('canvas');
+    masterCanvas.width = SHEET_WIDTH;
+    masterCanvas.height = state.rows * ICON_SIZE;
+    const masterCtx = masterCanvas.getContext('2d', { willReadFrequently: true });
+    masterCtx.imageSmoothingEnabled = false;
+
+    // DOM References
+    const displayCanvas = document.getElementById('displayCanvas');
+    const displayCtx = displayCanvas.getContext('2d');
+    const canvasScrollContainer = document.getElementById('canvasScrollContainer');
+    const canvasWrapper = document.getElementById('canvasWrapper');
+    const canvasDropOverlay = document.getElementById('canvasDropOverlay');
+    const slotPreviewCanvas = document.getElementById('slotPreviewCanvas');
+    const slotPreviewCtx = slotPreviewCanvas.getContext('2d');
+
+    // =========================================================================
+    // BROWSER CACHE PERSISTENCE (INDEXEDDB + LOCALSTORAGE FALLBACK)
+    // =========================================================================
+
+    function openCacheDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function updateCacheBadge(status, label) {
+      const badge = document.getElementById('cacheStatusBadge');
+      const dot = document.getElementById('cacheStatusDot');
+      const text = document.getElementById('cacheStatusText');
+      if (!badge || !dot || !text) return;
+
+      text.textContent = label;
+      if (status === 'saving') {
+        badge.className = 'inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+      } else if (status === 'error') {
+        badge.className = 'inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+      }
+    }
+
+    function scheduleAutoSave() {
+      updateCacheBadge('saving', 'Saving...');
+      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        persistWorkspaceToCache();
+      }, 300);
+    }
+
+    async function persistWorkspaceToCache() {
+      try {
+        const pngDataUrl = masterCanvas.toDataURL('image/png');
+        const payload = {
+          version: 1,
+          savedAt: Date.now(),
+          rows: state.rows,
+          zoom: state.zoom,
+          showGrid: state.showGrid,
+          showNumbers: state.showNumbers,
+          showChecker: state.showChecker,
+          selectedIndex: state.selectedIndex,
+          scaleMode: document.getElementById('selectScaleMode').value,
+          fitMode: document.getElementById('selectFitMode').value,
+          pngDataUrl
+        };
+
+        try {
+          const db = await openCacheDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(DB_STORE, 'readwrite');
+            tx.objectStore(DB_STORE).put(payload, DB_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+        } catch (idbErr) {
+          // Fallback to localStorage if IndexedDB is blocked
+          localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(payload));
+        }
+
+        const timeStr = new Date(payload.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        updateCacheBadge('saved', `Saved ${timeStr}`);
+      } catch (err) {
+        console.warn('Cache persistence warning:', err);
+        updateCacheBadge('error', 'Cache Full');
+      }
+    }
+
+    async function loadWorkspaceFromCache() {
+      let payload = null;
+      try {
+        const db = await openCacheDB();
+        payload = await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(DB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+      } catch (idbErr) {
+        try {
+          const raw = localStorage.getItem(LS_FALLBACK_KEY);
+          if (raw) payload = JSON.parse(raw);
+        } catch (lsErr) {
+          payload = null;
+        }
+      }
+
+      if (!payload || !payload.pngDataUrl) return false;
+
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          state.rows = Math.max(1, payload.rows || Math.ceil(img.height / ICON_SIZE));
+          state.zoom = [1, 2, 3, 4].includes(payload.zoom) ? payload.zoom : 2;
+          state.showGrid = typeof payload.showGrid === 'boolean' ? payload.showGrid : true;
+          state.showNumbers = typeof payload.showNumbers === 'boolean' ? payload.showNumbers : false;
+          state.showChecker = typeof payload.showChecker === 'boolean' ? payload.showChecker : true;
+          state.selectedIndex = Math.min(state.rows * COLS - 1, Math.max(0, payload.selectedIndex || 0));
+
+          if (payload.scaleMode) document.getElementById('selectScaleMode').value = payload.scaleMode;
+          if (payload.fitMode) document.getElementById('selectFitMode').value = payload.fitMode;
+
+          masterCanvas.width = SHEET_WIDTH;
+          masterCanvas.height = state.rows * ICON_SIZE;
+          masterCtx.imageSmoothingEnabled = false;
+          masterCtx.clearRect(0, 0, SHEET_WIDTH, masterCanvas.height);
+          masterCtx.drawImage(img, 0, 0);
+
+          syncViewTogglesUI();
+          const timeStr = payload.savedAt
+            ? new Date(payload.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            : 'Restored';
+          updateCacheBadge('saved', `Restored (${timeStr})`);
+          resolve(true);
+        };
+        img.onerror = () => resolve(false);
+        img.src = payload.pngDataUrl;
+      });
+    }
+
+    async function clearWorkspaceCache() {
+      try {
+        const db = await openCacheDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).delete(DB_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch (e) {}
+      try {
+        localStorage.removeItem(LS_FALLBACK_KEY);
+      } catch (e) {}
+    }
+
+    function syncViewTogglesUI() {
+      // Sync Zoom buttons
+      document.querySelectorAll('.zoom-btn').forEach(b => {
+        const z = parseInt(b.dataset.zoom, 10);
+        b.className = z === state.zoom
+          ? 'zoom-btn px-2 py-0.5 rounded bg-indigo-600 text-white font-semibold transition'
+          : 'zoom-btn px-2 py-0.5 rounded text-slate-400 hover:text-white transition';
+      });
+
+      // Sync Grid toggle
+      const btnGrid = document.getElementById('btnToggleGrid');
+      btnGrid.className = state.showGrid
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-studio-800 text-slate-400 border border-studio-700 hover:text-slate-200 transition';
+
+      // Sync Numbers toggle
+      const btnNum = document.getElementById('btnToggleNumbers');
+      btnNum.className = state.showNumbers
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-studio-800 text-slate-400 border border-studio-700 hover:text-slate-200 transition';
+
+      // Sync Checkerboard toggle
+      const btnCheck = document.getElementById('btnToggleChecker');
+      canvasWrapper.classList.toggle('checkerboard', state.showChecker);
+      canvasWrapper.classList.toggle('checkerboard-dark', !state.showChecker);
+      btnCheck.className = state.showChecker
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 transition'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-studio-800 text-slate-400 border border-studio-700 hover:text-slate-200 transition';
+    }
+
+    function scrollToSlot(slotIndex) {
+      const clamped = Math.min(state.rows * COLS - 1, Math.max(0, slotIndex));
+      state.selectedIndex = clamped;
+      updateInspector();
+      renderDisplayCanvas();
+
+      const col = clamped % COLS;
+      const row = Math.floor(clamped / COLS);
+      const cellSize = ICON_SIZE * state.zoom;
+      const targetX = col * cellSize - canvasScrollContainer.clientWidth / 2 + cellSize / 2;
+      const targetY = row * cellSize - canvasScrollContainer.clientHeight / 2 + cellSize / 2;
+
+      canvasScrollContainer.scrollTo({
+        left: Math.max(0, targetX),
+        top: Math.max(0, targetY),
+        behavior: 'smooth'
+      });
+    }
+
+    // =========================================================================
+    // INITIALIZATION & SEED DATA
+    // =========================================================================
+
+    function updateDimensionsUI() {
+      const heightPx = state.rows * ICON_SIZE;
+      const totalSlots = state.rows * COLS;
+      const el = document.getElementById('statusDimensions');
+      if (el) {
+        el.textContent = `${SHEET_WIDTH}×${heightPx}px (${state.rows} rows · ${totalSlots} slots)`;
+      }
+    }
+
+    function drawStarterSampleIcons() {
+      state.rows = 16;
+      masterCanvas.width = SHEET_WIDTH;
+      masterCanvas.height = state.rows * ICON_SIZE;
+      masterCtx.imageSmoothingEnabled = false;
+      masterCtx.clearRect(0, 0, SHEET_WIDTH, masterCanvas.height);
+
+      // Draw crisp procedural 32x32 RPG starter icons in row 0
+      const drawPixelGrid = (slotIndex, palette, rows) => {
+        const col = slotIndex % COLS;
+        const row = Math.floor(slotIndex / COLS);
+        const ox = col * ICON_SIZE;
+        const oy = row * ICON_SIZE;
+        const scale = 2; // 16x16 pixel art scaled 2x to 32x32
+        for (let y = 0; y < rows.length; y++) {
+          for (let x = 0; x < rows[y].length; x++) {
+            const ch = rows[y][x];
+            if (palette[ch]) {
+              masterCtx.fillStyle = palette[ch];
+              masterCtx.fillRect(ox + x * scale, oy + y * scale, scale, scale);
+            }
+          }
+        }
+      };
+
+      // #0: Iron Sword
+      drawPixelGrid(0, { K: '#1e293b', S: '#cbd5e1', W: '#f8fafc', G: '#f59e0b', B: '#78350f' }, [
+        '............KK..',
+        '...........KWWK.',
+        '..........KWSWK.',
+        '.........KWSWK..',
+        '........KWSWK...',
+        '.......KWSWK....',
+        '......KWSWK.....',
+        '.....KWSWK......',
+        '..KKKWSWK.......',
+        '.KGGGSWK........',
+        '.KGGGWK.........',
+        '..KBBKK.........',
+        '.KBBK.K.........',
+        'KGGK............',
+        '.KK.............',
+        '................'
+      ]);
+
+      // #1: Ruby Health Potion
+      drawPixelGrid(1, { K: '#1e293b', C: '#d97706', G: '#94a3b8', R: '#ef4444', L: '#fca5a5', D: '#b91c1c' }, [
+        '......KKKK......',
+        '......KCCK......',
+        '......KCCK......',
+        '.....KGGGGK.....',
+        '......KGGK......',
+        '.....KRRRRK.....',
+        '....KRLRRRRK....',
+        '...KRLRRRRRRK...',
+        '...KRLRRRRDRK...',
+        '...KRRRRRRDRK...',
+        '...KRRRRRDRRK...',
+        '....KRRRDRRK....',
+        '.....KDDDDK.....',
+        '......KKKK......',
+        '................',
+        '................'
+      ]);
+
+      // #2: Mana Potion
+      drawPixelGrid(2, { K: '#1e293b', C: '#d97706', G: '#94a3b8', B: '#3b82f6', L: '#93c5fd', D: '#1d4ed8' }, [
+        '......KKKK......',
+        '......KCCK......',
+        '......KCCK......',
+        '.....KGGGGK.....',
+        '......KGGK......',
+        '.....KBBBBK.....',
+        '....KBLBBBBK....',
+        '...KBLBBBBBBK...',
+        '...KBLBBBBDBK...',
+        '...KBBBBBBDBK...',
+        '...KBBBBBDBBK...',
+        '....KBBBDBBK....',
+        '.....KDDDDK.....',
+        '......KKKK......',
+        '................',
+        '................'
+      ]);
+
+      // #3: Heater Shield
+      drawPixelGrid(3, { K: '#1e293b', G: '#fbbf24', B: '#2563eb', L: '#60a5fa', S: '#e2e8f0' }, [
+        '..KKKKKKKKKKKK..',
+        '.KGGGGGGGGGGGGK.',
+        '.KGBBBBBBBBBBGK.',
+        '.KGBLBBBBBBBBGK.',
+        '.KGBLBBSSBBBBGK.',
+        '.KGBBBBSSBBBBGK.',
+        '.KGBBSSSSSSBBGK.',
+        '.KGBBSSSSSSBBGK.',
+        '..KGBBBSSBBBGK..',
+        '..KGBBBSSBBBGK..',
+        '...KGBBBBBBGK...',
+        '....KGBBBBGK....',
+        '.....KGBBGK.....',
+        '......KGGK......',
+        '.......KK.......',
+        '................'
+      ]);
+
+      // #4: Gold Coin
+      drawPixelGrid(4, { K: '#1e293b', G: '#f59e0b', Y: '#fde047', D: '#b45309' }, [
+        '.....KKKKKK.....',
+        '...KKYYYYYYKK...',
+        '..KYYGGGGGGYYK..',
+        '.KYGGYYYYYYGGYK.',
+        '.KYGYDDDDDDYGYK.',
+        'KYGYDYYYYYYDYGYK',
+        'KYGYDYGGGGYDYGYK',
+        'KYGYDYGGGGYDYGYK',
+        'KYGYDYGGGGYDYGYK',
+        'KYGYDYGGGGYDYGYK',
+        'KYGYDYYYYYYDYGYK',
+        '.KYGYDDDDDDYGYK.',
+        '.KYGGYYYYYYGGYK.',
+        '..KYYGGGGGGYYK..',
+        '...KKYYYYYYKK...',
+        '.....KKKKKK.....'
+      ]);
+
+      // #5: Heart Crystal
+      drawPixelGrid(5, { K: '#1e293b', R: '#f43f5e', L: '#fda4af', D: '#be123c' }, [
+        '................',
+        '..KKKK....KKKK..',
+        '.KRRRRK..KRRRRK.',
+        'KRLRRRRKKRRRRRRK',
+        'KRLRRRRRRRRRRDRK',
+        'KRRRRRRRRRRRRDRK',
+        'KRRRRRRRRRRRDRRK',
+        '.KRRRRRRRRRDRRK.',
+        '..KRRRRRRRDRRK..',
+        '...KRRRRRDRRK...',
+        '....KRRRDRRK....',
+        '.....KRRDRK.....',
+        '......KDRK......',
+        '.......KK.......',
+        '................',
+        '................'
+      ]);
+    }
+
+    // =========================================================================
+    // CANVAS RENDERING & SLOT INSPECTOR
+    // =========================================================================
+
+    function renderDisplayCanvas() {
+      const width = SHEET_WIDTH * state.zoom;
+      const height = state.rows * ICON_SIZE * state.zoom;
+
+      if (displayCanvas.width !== width || displayCanvas.height !== height) {
+        displayCanvas.width = width;
+        displayCanvas.height = height;
+      }
+
+      displayCtx.imageSmoothingEnabled = false;
+      displayCtx.clearRect(0, 0, width, height);
+
+      // Draw master icon sheet scaled up cleanly
+      displayCtx.drawImage(masterCanvas, 0, 0, width, height);
+
+      const cellSize = ICON_SIZE * state.zoom;
+
+      // Draw 32x32 Grid Lines
+      if (state.showGrid) {
+        displayCtx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+        displayCtx.lineWidth = 1;
+        displayCtx.beginPath();
+        for (let c = 1; c < COLS; c++) {
+          const x = c * cellSize + 0.5;
+          displayCtx.moveTo(x, 0);
+          displayCtx.lineTo(x, height);
+        }
+        for (let r = 1; r < state.rows; r++) {
+          const y = r * cellSize + 0.5;
+          displayCtx.moveTo(0, y);
+          displayCtx.lineTo(width, y);
+        }
+        displayCtx.stroke();
+      }
+
+      // Draw Slot Index Numbers (#ID) when enabled & zoom >= 2
+      if (state.showNumbers && state.zoom >= 2) {
+        displayCtx.font = `600 ${state.zoom >= 3 ? 11 : 9}px "JetBrains Mono", monospace`;
+        displayCtx.textBaseline = 'top';
+        for (let r = 0; r < state.rows; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const idx = r * COLS + c;
+            const x = c * cellSize + 3;
+            const y = r * cellSize + 2;
+            const label = String(idx);
+            const textW = displayCtx.measureText(label).width;
+            displayCtx.fillStyle = 'rgba(9, 11, 16, 0.72)';
+            displayCtx.fillRect(x - 1, y, textW + 3, state.zoom >= 3 ? 13 : 11);
+            displayCtx.fillStyle = '#e2e8f0';
+            displayCtx.fillText(label, x, y + 1);
+          }
+        }
+      }
+
+      // Highlight Hovered Slot
+      if (state.hoverIndex !== null && state.hoverIndex < state.rows * COLS) {
+        const hc = state.hoverIndex % COLS;
+        const hr = Math.floor(state.hoverIndex / COLS);
+        displayCtx.fillStyle = 'rgba(99, 102, 241, 0.16)';
+        displayCtx.fillRect(hc * cellSize, hr * cellSize, cellSize, cellSize);
+        displayCtx.strokeStyle = 'rgba(129, 140, 248, 0.85)';
+        displayCtx.lineWidth = 2;
+        displayCtx.strokeRect(hc * cellSize + 1, hr * cellSize + 1, cellSize - 2, cellSize - 2);
+      }
+
+      // Highlight Swap Mode Source Slot
+      if (state.swapModeSource !== null && state.swapModeSource < state.rows * COLS) {
+        const sc = state.swapModeSource % COLS;
+        const sr = Math.floor(state.swapModeSource / COLS);
+        displayCtx.strokeStyle = '#f59e0b';
+        displayCtx.lineWidth = 2.5;
+        displayCtx.setLineDash([4, 3]);
+        displayCtx.strokeRect(sc * cellSize + 1.5, sr * cellSize + 1.5, cellSize - 3, cellSize - 3);
+        displayCtx.setLineDash([]);
+      }
+
+      // Highlight Active Selected Slot
+      if (state.selectedIndex !== null && state.selectedIndex < state.rows * COLS) {
+        const selC = state.selectedIndex % COLS;
+        const selR = Math.floor(state.selectedIndex / COLS);
+        displayCtx.strokeStyle = '#38bdf8';
+        displayCtx.lineWidth = 2.5;
+        displayCtx.strokeRect(selC * cellSize + 1.25, selR * cellSize + 1.25, cellSize - 2.5, cellSize - 2.5);
+      }
+    }
+
+    function isSlotEmpty(slotIndex) {
+      const col = slotIndex % COLS;
+      const row = Math.floor(slotIndex / COLS);
+      if (row >= state.rows) return true;
+      const data = masterCtx.getImageData(col * ICON_SIZE, row * ICON_SIZE, ICON_SIZE, ICON_SIZE).data;
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] > 0) return false;
+      }
+      return true;
+    }
+
+    function updateInspector() {
+      const idx = Math.min(state.rows * COLS - 1, Math.max(0, state.selectedIndex));
+      state.selectedIndex = idx;
+      const col = idx % COLS;
+      const row = Math.floor(idx / COLS);
+      const pxX = col * ICON_SIZE;
+      const pxY = row * ICON_SIZE;
+
+      // Top status bar telemetry
+      document.getElementById('statusSelectedId').textContent = `#${idx}`;
+      document.getElementById('statusSelectedCoords').textContent = `(R${row}, C${col} · ${pxX},${pxY}px)`;
+
+      // Sidebar inspector fields
+      document.getElementById('inspectorIndex').textContent = idx;
+      document.getElementById('inspectorGridPos').textContent = `R${row}, C${col}`;
+      document.getElementById('inspectorEscapeCode').textContent = `\\I[${idx}]`;
+      document.getElementById('btnPlaceTargetId').textContent = idx;
+
+      // Draw 32x32 icon preview
+      slotPreviewCtx.imageSmoothingEnabled = false;
+      slotPreviewCtx.clearRect(0, 0, ICON_SIZE, ICON_SIZE);
+      slotPreviewCtx.drawImage(masterCanvas, pxX, pxY, ICON_SIZE, ICON_SIZE, 0, 0, ICON_SIZE, ICON_SIZE);
+
+      // Update Occupied / Empty badge
+      const empty = isSlotEmpty(idx);
+      const badgeEl = document.getElementById('inspectorSlotStatus');
+      if (empty) {
+        badgeEl.textContent = 'Empty';
+        badgeEl.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-studio-800 text-slate-400 border border-studio-700';
+      } else {
+        badgeEl.textContent = 'Occupied';
+        badgeEl.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      }
+    }
+
+    // =========================================================================
+    // SLOT & ROW MANIPULATION OPERATIONS
+    // =========================================================================
+
+    function clearSlot(slotIndex, recordHistory = true) {
+      if (slotIndex < 0 || slotIndex >= state.rows * COLS) return;
+      const col = slotIndex % COLS;
+      const row = Math.floor(slotIndex / COLS);
+      masterCtx.clearRect(col * ICON_SIZE, row * ICON_SIZE, ICON_SIZE, ICON_SIZE);
+      if (recordHistory) saveUndoSnapshot();
+      renderDisplayCanvas();
+      updateInspector();
+    }
+
+    function swapSlots(srcIndex, dstIndex) {
+      const maxSlots = state.rows * COLS;
+      if (srcIndex < 0 || srcIndex >= maxSlots || dstIndex < 0 || dstIndex >= maxSlots || srcIndex === dstIndex) return;
+
+      const srcCol = srcIndex % COLS;
+      const srcRow = Math.floor(srcIndex / COLS);
+      const dstCol = dstIndex % COLS;
+      const dstRow = Math.floor(dstIndex / COLS);
+
+      const srcData = masterCtx.getImageData(srcCol * ICON_SIZE, srcRow * ICON_SIZE, ICON_SIZE, ICON_SIZE);
+      const dstData = masterCtx.getImageData(dstCol * ICON_SIZE, dstRow * ICON_SIZE, ICON_SIZE, ICON_SIZE);
+
+      masterCtx.putImageData(dstData, srcCol * ICON_SIZE, srcRow * ICON_SIZE);
+      masterCtx.putImageData(srcData, dstCol * ICON_SIZE, dstRow * ICON_SIZE);
+
+      state.selectedIndex = dstIndex;
+      saveUndoSnapshot();
+      renderDisplayCanvas();
+      updateInspector();
+      showToast(`Swapped Slot #${srcIndex} ↔ Slot #${dstIndex}`);
+    }
+
+    function resizeSheetRows(newRows, recordHistory = true) {
+      const targetRows = Math.max(1, Math.min(256, newRows));
+      if (targetRows === state.rows) return;
+
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = SHEET_WIDTH;
+      tempCanvas.height = masterCanvas.height;
+      tempCanvas.getContext('2d').drawImage(masterCanvas, 0, 0);
+
+      state.rows = targetRows;
+      masterCanvas.width = SHEET_WIDTH;
+      masterCanvas.height = state.rows * ICON_SIZE;
+      masterCtx.imageSmoothingEnabled = false;
+      masterCtx.clearRect(0, 0, SHEET_WIDTH, masterCanvas.height);
+      masterCtx.drawImage(tempCanvas, 0, 0);
+
+      if (state.selectedIndex >= state.rows * COLS) {
+        state.selectedIndex = state.rows * COLS - 1;
+      }
+
+      if (recordHistory) saveUndoSnapshot();
+      updateDimensionsUI();
+      renderDisplayCanvas();
+      updateInspector();
+    }
+
+    function insertRowAt(rowIndex) {
+      const targetRow = Math.max(0, Math.min(state.rows, rowIndex));
+      const oldHeight = masterCanvas.height;
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = SHEET_WIDTH;
+      tempCanvas.height = oldHeight;
+      tempCanvas.getContext('2d').drawImage(masterCanvas, 0, 0);
+
+      state.rows += 1;
+      masterCanvas.height = state.rows * ICON_SIZE;
+      masterCtx.imageSmoothingEnabled = false;
+      masterCtx.clearRect(0, 0, SHEET_WIDTH, masterCanvas.height);
+
+      const splitY = targetRow * ICON_SIZE;
+      if (splitY > 0) {
+        masterCtx.drawImage(tempCanvas, 0, 0, SHEET_WIDTH, splitY, 0, 0, SHEET_WIDTH, splitY);
+      }
+      if (oldHeight - splitY > 0) {
+        masterCtx.drawImage(tempCanvas, 0, splitY, SHEET_WIDTH, oldHeight - splitY, 0, splitY + ICON_SIZE, SHEET_WIDTH, oldHeight - splitY);
+      }
+
+      saveUndoSnapshot();
+      updateDimensionsUI();
+      renderDisplayCanvas();
+      updateInspector();
+      showToast(`Inserted blank row at Row ${targetRow}`);
+    }
+
+    function deleteRowAt(rowIndex) {
+      if (state.rows <= 1) {
+        showToast('Cannot delete the only remaining row.', 'error');
+        return;
+      }
+      const targetRow = Math.max(0, Math.min(state.rows - 1, rowIndex));
+      const oldHeight = masterCanvas.height;
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = SHEET_WIDTH;
+      tempCanvas.height = oldHeight;
+      tempCanvas.getContext('2d').drawImage(masterCanvas, 0, 0);
+
+      state.rows -= 1;
+      masterCanvas.height = state.rows * ICON_SIZE;
+      masterCtx.imageSmoothingEnabled = false;
+      masterCtx.clearRect(0, 0, SHEET_WIDTH, masterCanvas.height);
+
+      const cutY = targetRow * ICON_SIZE;
+      if (cutY > 0) {
+        masterCtx.drawImage(tempCanvas, 0, 0, SHEET_WIDTH, cutY, 0, 0, SHEET_WIDTH, cutY);
+      }
+      const remainingH = oldHeight - (cutY + ICON_SIZE);
+      if (remainingH > 0) {
+        masterCtx.drawImage(tempCanvas, 0, cutY + ICON_SIZE, SHEET_WIDTH, remainingH, 0, cutY, SHEET_WIDTH, remainingH);
+      }
+
+      if (state.selectedIndex >= state.rows * COLS) {
+        state.selectedIndex = state.rows * COLS - 1;
+      }
+
+      saveUndoSnapshot();
+      updateDimensionsUI();
+      renderDisplayCanvas();
+      updateInspector();
+      showToast(`Deleted Row ${targetRow}`);
+    }
+
+    function trimTrailingEmptyRows() {
+      let lastNonEmptyRow = 0;
+      for (let r = state.rows - 1; r >= 0; r--) {
+        let rowHasPixels = false;
+        for (let c = 0; c < COLS; c++) {
+          if (!isSlotEmpty(r * COLS + c)) {
+            rowHasPixels = true;
+            break;
+          }
+        }
+        if (rowHasPixels) {
+          lastNonEmptyRow = r;
+          break;
+        }
+      }
+      const targetRows = Math.max(1, lastNonEmptyRow + 1);
+      if (targetRows === state.rows) {
+        showToast('No trailing empty rows to trim');
+        return;
+      }
+      const removed = state.rows - targetRows;
+      resizeSheetRows(targetRows, true);
+      showToast(`Trimmed ${removed} trailing empty row(s)`);
+    }
+
+    // =========================================================================
+    // AUTO-32x32 IMAGE CONVERTER & ICONSET IMPORT / EXPORT
+    // =========================================================================
+
+    function convertImageTo32x32(img, scaleMode, fitMode) {
+      const c = document.createElement('canvas');
+      c.width = ICON_SIZE;
+      c.height = ICON_SIZE;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = scaleMode === 'smooth';
+      if (scaleMode === 'smooth') {
+        ctx.imageSmoothingQuality = 'high';
+      }
+      ctx.clearRect(0, 0, ICON_SIZE, ICON_SIZE);
+
+      const sw = img.naturalWidth || img.width || ICON_SIZE;
+      const sh = img.naturalHeight || img.height || ICON_SIZE;
+
+      if (fitMode === 'stretch') {
+        ctx.drawImage(img, 0, 0, ICON_SIZE, ICON_SIZE);
+      } else if (fitMode === 'cover') {
+        const scale = Math.max(ICON_SIZE / sw, ICON_SIZE / sh);
+        const dw = sw * scale;
+        const dh = sh * scale;
+        const dx = (ICON_SIZE - dw) / 2;
+        const dy = (ICON_SIZE - dh) / 2;
+        ctx.drawImage(img, dx, dy, dw, dh);
+      } else {
+        // 'contain' (pad transparently while preserving aspect ratio)
+        const scale = Math.min(ICON_SIZE / sw, ICON_SIZE / sh);
+        const dw = sw * scale;
+        const dh = sh * scale;
+        const dx = Math.round((ICON_SIZE - dw) / 2);
+        const dy = Math.round((ICON_SIZE - dh) / 2);
+        ctx.drawImage(img, dx, dy, Math.round(dw), Math.round(dh));
+      }
+      return c;
+    }
+
+    function loadImageElementFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error(`Failed to decode ${file.name}`));
+        };
+        img.src = url;
+      });
+    }
+
+    async function handleUploadedIconFiles(fileList) {
+      const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+      if (files.length === 0) {
+        showToast('Please select valid image files.', 'error');
+        return;
+      }
+
+      try {
+        const loadedImages = await Promise.all(files.map(loadImageElementFromFile));
+        state.stagedFiles = loadedImages;
+        reprocessStagedIcons();
+        showToast(`Converted ${loadedImages.length} image(s) to 32×32px`);
+      } catch (err) {
+        showToast(err.message || 'Error loading image(s)', 'error');
+      }
+    }
+
+    function reprocessStagedIcons() {
+      const container = document.getElementById('stagedContainer');
+      const grid = document.getElementById('stagedPreviewGrid');
+      const countEl = document.getElementById('stagedCount');
+
+      if (!state.stagedFiles || state.stagedFiles.length === 0) {
+        state.stagedCanvases = [];
+        container.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      const scaleMode = document.getElementById('selectScaleMode').value;
+      const fitMode = document.getElementById('selectFitMode').value;
+
+      state.stagedCanvases = state.stagedFiles.map(img => convertImageTo32x32(img, scaleMode, fitMode));
+      countEl.textContent = state.stagedCanvases.length;
+      grid.innerHTML = '';
+
+      state.stagedCanvases.forEach((iconCanvas, i) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'w-10 h-10 rounded-lg checkerboard border border-studio-600 overflow-hidden shrink-0 relative group';
+        wrap.title = `Converted Icon #${i + 1} (32×32)`;
+        const preview = document.createElement('canvas');
+        preview.width = ICON_SIZE;
+        preview.height = ICON_SIZE;
+        preview.className = 'w-full h-full block';
+        preview.getContext('2d').drawImage(iconCanvas, 0, 0);
+        wrap.appendChild(preview);
+        grid.appendChild(wrap);
+      });
+
+      container.classList.remove('hidden');
+    }
+
+    function insertStagedAtSelected() {
+      if (state.stagedCanvases.length === 0) return;
+      const neededSlots = state.selectedIndex + state.stagedCanvases.length;
+      const neededRows = Math.ceil(neededSlots / COLS);
+      if (neededRows > state.rows) {
+        resizeSheetRows(neededRows, false);
+      }
+
+      state.stagedCanvases.forEach((iconCanvas, offset) => {
+        const targetIdx = state.selectedIndex + offset;
+        const col = targetIdx % COLS;
+        const row = Math.floor(targetIdx / COLS);
+        masterCtx.clearRect(col * ICON_SIZE, row * ICON_SIZE, ICON_SIZE, ICON_SIZE);
+        masterCtx.drawImage(iconCanvas, col * ICON_SIZE, row * ICON_SIZE);
+      });
+
+      const placedCount = state.stagedCanvases.length;
+      const startIdx = state.selectedIndex;
+      state.stagedFiles = [];
+      reprocessStagedIcons();
+
+      saveUndoSnapshot();
+      renderDisplayCanvas();
+      updateInspector();
+      showToast(`Inserted ${placedCount} icon(s) starting at #${startIdx}`);
+    }
+
+    function appendStagedToEmptySlots() {
+      if (state.stagedCanvases.length === 0) return;
+
+      let searchIdx = 0;
+      let firstPlacedIdx = null;
+
+      for (const iconCanvas of state.stagedCanvases) {
+        while (true) {
+          const totalSlots = state.rows * COLS;
+          if (searchIdx >= totalSlots) {
+            resizeSheetRows(state.rows + 1, false);
+          }
+          if (isSlotEmpty(searchIdx)) {
+            const col = searchIdx % COLS;
+            const row = Math.floor(searchIdx / COLS);
+            masterCtx.drawImage(iconCanvas, col * ICON_SIZE, row * ICON_SIZE);
+            if (firstPlacedIdx === null) firstPlacedIdx = searchIdx;
+            searchIdx++;
+            break;
+          }
+          searchIdx++;
+        }
+      }
+
+      const placedCount = state.stagedCanvases.length;
+      state.stagedFiles = [];
+      reprocessStagedIcons();
+
+      if (firstPlacedIdx !== null) {
+        scrollToSlot(firstPlacedIdx);
+      }
+      saveUndoSnapshot();
+      renderDisplayCanvas();
+      updateInspector();
+      showToast(`Appended ${placedCount} icon(s) into empty slots`);
+    }
+
+    async function handleBaseSheetUpload(file) {
+      try {
+        const img = await loadImageElementFromFile(file);
+        const rows = Math.max(1, Math.ceil((img.naturalHeight || img.height) / ICON_SIZE));
+        state.rows = rows;
+        masterCanvas.width = SHEET_WIDTH;
+        masterCanvas.height = rows * ICON_SIZE;
+        masterCtx.imageSmoothingEnabled = false;
+        masterCtx.clearRect(0, 0, SHEET_WIDTH, masterCanvas.height);
+        masterCtx.drawImage(img, 0, 0);
+
+        state.selectedIndex = 0;
+        saveUndoSnapshot();
+        updateDimensionsUI();
+        renderDisplayCanvas();
+        updateInspector();
+        showToast(`Loaded ${file.name} (${SHEET_WIDTH}×${rows * ICON_SIZE}px)`);
+      } catch (err) {
+        showToast('Failed to load IconSet image.', 'error');
+      }
+    }
+
+    function triggerCanvasDownload(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function exportFullIconSet() {
+      triggerCanvasDownload(masterCanvas, 'IconSet.png');
+      showToast('Exported IconSet.png');
+    }
+
+    function exportSingleIcon() {
+      const idx = state.selectedIndex;
+      const col = idx % COLS;
+      const row = Math.floor(idx / COLS);
+      const single = document.createElement('canvas');
+      single.width = ICON_SIZE;
+      single.height = ICON_SIZE;
+      single.getContext('2d').drawImage(masterCanvas, col * ICON_SIZE, row * ICON_SIZE, ICON_SIZE, ICON_SIZE, 0, 0, ICON_SIZE, ICON_SIZE);
+      triggerCanvasDownload(single, `icon_${idx}.png`);
+      showToast(`Exported icon_${idx}.png (32×32)`);
+    }
+
+    async function init() {
+      const restored = await loadWorkspaceFromCache();
+      if (!restored) {
+        drawStarterSampleIcons();
+      }
+      updateDimensionsUI();
+      renderDisplayCanvas();
+      updateInspector();
+      saveUndoSnapshot(true);
+    }
+
+    // =========================================================================
+    // UNDO / REDO HISTORY STACK
+    // =========================================================================
+
+    function restoreSnapshot(snapshot) {
+      if (!snapshot) return;
+      state.rows = snapshot.rows;
+      masterCanvas.width = SHEET_WIDTH;
+      masterCanvas.height = state.rows * ICON_SIZE;
+      masterCtx.imageSmoothingEnabled = false;
+      masterCtx.putImageData(snapshot.imageData, 0, 0);
+
+      if (state.selectedIndex >= state.rows * COLS) {
+        state.selectedIndex = state.rows * COLS - 1;
+      }
+      updateDimensionsUI();
+      renderDisplayCanvas();
+      updateInspector();
+    }
+
+    function openModal({ title, desc, bodyHTML = '', actions = [] }) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalBody').innerHTML = bodyHTML;
+
+      const footer = document.getElementById('modalFooter');
+      footer.innerHTML = '';
+      actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.textContent = act.label;
+        btn.className = act.style === 'primary'
+          ? 'px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition'
+          : 'px-3.5 py-1.5 rounded-lg bg-studio-800 hover:bg-studio-700 text-slate-200 text-xs font-medium border border-studio-700 transition';
+        btn.addEventListener('click', act.onClick);
+        footer.appendChild(btn);
+      });
+
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function updateUndoRedoButtons() {
+      document.getElementById('btnUndo').disabled = state.undoStack.length <= 1;
+      document.getElementById('btnRedo').disabled = state.redoStack.length === 0;
+    }
+
+    function saveUndoSnapshot(reset = false) {
+      const snapshot = {
+        rows: state.rows,
+        imageData: masterCtx.getImageData(0, 0, SHEET_WIDTH, masterCanvas.height)
+      };
+
+      if (reset) {
+        state.undoStack = [snapshot];
+        state.redoStack = [];
+      } else {
+        state.undoStack.push(snapshot);
+        if (state.undoStack.length > 30) {
+          state.undoStack.shift();
+        }
+        state.redoStack = [];
+      }
+      updateUndoRedoButtons();
+      scheduleAutoSave();
+    }
+
+    function undo() {
+      if (state.undoStack.length <= 1) return;
+      const current = state.undoStack.pop();
+      state.redoStack.push(current);
+      const previous = state.undoStack[state.undoStack.length - 1];
+      restoreSnapshot(previous);
+      updateUndoRedoButtons();
+      scheduleAutoSave();
+      showToast('Undo');
+    }
+
+    function redo() {
+      if (state.redoStack.length === 0) return;
+      const next = state.redoStack.pop();
+      state.undoStack.push(next);
+      restoreSnapshot(next);
+      updateUndoRedoButtons();
+      scheduleAutoSave();
+      showToast('Redo');
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATIONS & CLIPBOARD HELPERS
+    // =========================================================================
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const borderClass = type === 'error'
+        ? 'border-rose-500/50 bg-rose-950/90 text-rose-200'
+        : 'border-indigo-500/40 bg-studio-900/95 text-slate-100';
+
+      toast.className = `px-3.5 py-2 rounded-xl border ${borderClass} text-xs font-medium shadow-xl backdrop-blur transition-all duration-200 translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 220);
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${text}`);
+      } catch (err) {
+        showToast('Unable to copy text', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // CANVAS INTERACTION & EVENT LISTENERS
+    // =========================================================================
+
+    function getSlotIndexFromPointerEvent(e) {
+      const rect = displayCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const relX = clientX - rect.left;
+      const relY = clientY - rect.top;
+      const cellSize = ICON_SIZE * state.zoom;
+      const col = Math.floor(relX / cellSize);
+      const row = Math.floor(relY / cellSize);
+
+      if (col < 0 || col >= COLS || row < 0 || row >= state.rows) {
+        return null;
+      }
+      return row * COLS + col;
+    }
+
+    function enterSwapMode() {
+      state.swapModeSource = state.selectedIndex;
+      document.getElementById('swapSourceLabel').textContent = state.selectedIndex;
+      document.getElementById('swapModeBanner').classList.remove('hidden');
+      renderDisplayCanvas();
+    }
+
+    function exitSwapMode() {
+      state.swapModeSource = null;
+      document.getElementById('swapModeBanner').classList.add('hidden');
+      renderDisplayCanvas();
+    }
+
+    displayCanvas.addEventListener('mousemove', (e) => {
+      const idx = getSlotIndexFromPointerEvent(e);
+      if (idx !== state.hoverIndex) {
+        state.hoverIndex = idx;
+        const hoverIdEl = document.getElementById('statusHoverId');
+        const hoverCoordsEl = document.getElementById('statusHoverCoords');
+        if (idx !== null) {
+          const col = idx % COLS;
+          const row = Math.floor(idx / COLS);
+          hoverIdEl.textContent = `#${idx}`;
+          hoverCoordsEl.textContent = `(R${row}, C${col})`;
+        } else {
+          hoverIdEl.textContent = '—';
+          hoverCoordsEl.textContent = '';
+        }
+        renderDisplayCanvas();
+      }
+    });
+
+    displayCanvas.addEventListener('mouseleave', () => {
+      state.hoverIndex = null;
+      document.getElementById('statusHoverId').textContent = '—';
+      document.getElementById('statusHoverCoords').textContent = '';
+      renderDisplayCanvas();
+    });
+
+    displayCanvas.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      const idx = getSlotIndexFromPointerEvent(e);
+      if (idx === null) return;
+
+      if (state.swapModeSource !== null) {
+        const src = state.swapModeSource;
+        exitSwapMode();
+        if (src !== idx) {
+          swapSlots(src, idx);
+        }
+        return;
+      }
+
+      state.selectedIndex = idx;
+      state.isDraggingSlot = true;
+      state.dragSourceIndex = idx;
+      updateInspector();
+      renderDisplayCanvas();
+      scheduleAutoSave();
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!state.isDraggingSlot) return;
+      const targetIdx = getSlotIndexFromPointerEvent(e);
+      const srcIdx = state.dragSourceIndex;
+      state.isDraggingSlot = false;
+      state.dragSourceIndex = null;
+
+      if (targetIdx !== null && srcIdx !== null && targetIdx !== srcIdx) {
+        swapSlots(srcIdx, targetIdx);
+      }
+    });
+
+    // External image drag & drop directly onto the sheet canvas
+    canvasWrapper.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      canvasDropOverlay.classList.remove('hidden');
+      const idx = getSlotIndexFromPointerEvent(e);
+      if (idx !== null && idx !== state.selectedIndex) {
+        state.selectedIndex = idx;
+        updateInspector();
+        renderDisplayCanvas();
+      }
+    });
+
+    canvasWrapper.addEventListener('dragleave', () => {
+      canvasDropOverlay.classList.add('hidden');
+    });
+
+    canvasWrapper.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      canvasDropOverlay.classList.add('hidden');
+      const dropIdx = getSlotIndexFromPointerEvent(e);
+      if (dropIdx !== null) {
+        state.selectedIndex = dropIdx;
+        updateInspector();
+      }
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        await handleUploadedIconFiles(e.dataTransfer.files);
+        if (state.stagedCanvases.length > 0) {
+          insertStagedAtSelected();
+        }
+      }
+    });
+
+    // Sidebar Dropzone & File Inputs
+    const importDropzone = document.getElementById('importDropzone');
+    importDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      importDropzone.classList.add('border-indigo-500', 'bg-studio-800');
+    });
+    importDropzone.addEventListener('dragleave', () => {
+      importDropzone.classList.remove('border-indigo-500', 'bg-studio-800');
+    });
+    importDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      importDropzone.classList.remove('border-indigo-500', 'bg-studio-800');
+      if (e.dataTransfer && e.dataTransfer.files) {
+        handleUploadedIconFiles(e.dataTransfer.files);
+      }
+    });
+
+    document.getElementById('iconImportInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        handleUploadedIconFiles(e.target.files);
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('baseSheetInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleBaseSheetUpload(e.target.files[0]);
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('selectScaleMode').addEventListener('change', () => {
+      reprocessStagedIcons();
+      scheduleAutoSave();
+    });
+    document.getElementById('selectFitMode').addEventListener('change', () => {
+      reprocessStagedIcons();
+      scheduleAutoSave();
+    });
+
+    document.getElementById('btnClearStaged').addEventListener('click', () => {
+      state.stagedFiles = [];
+      reprocessStagedIcons();
+    });
+
+    document.getElementById('btnPlaceAtSelected').addEventListener('click', insertStagedAtSelected);
+    document.getElementById('btnAppendEmpty').addEventListener('click', appendStagedToEmptySlots);
+
+    // Top Header & View Controls
+    document.getElementById('btnUndo').addEventListener('click', undo);
+    document.getElementById('btnRedo').addEventListener('click', redo);
+    document.getElementById('btnExportSheet').addEventListener('click', exportFullIconSet);
+    document.getElementById('btnExportSingle').addEventListener('click', exportSingleIcon);
+    document.getElementById('btnClearSlot').addEventListener('click', () => clearSlot(state.selectedIndex));
+    document.getElementById('btnSwapMode').addEventListener('click', enterSwapMode);
+    document.getElementById('btnCancelSwap').addEventListener('click', exitSwapMode);
+    document.getElementById('btnCopyCode').addEventListener('click', () => {
+      copyTextToClipboard(`\\I[${state.selectedIndex}]`);
+    });
+
+    document.getElementById('btnLoadSample').addEventListener('click', () => {
+      drawStarterSampleIcons();
+      state.selectedIndex = 0;
+      saveUndoSnapshot();
+      updateDimensionsUI();
+      renderDisplayCanvas();
+      updateInspector();
+      showToast('Loaded RPG starter sample icons');
+    });
+
+    document.getElementById('btnNewSheet').addEventListener('click', () => {
+      openModal({
+        title: 'Create New Blank IconSet',
+        desc: 'Choose how many rows (16 icons per row) to initialize. RPG Maker MZ standard is 16–32 rows.',
+        bodyHTML: `
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Number of Rows (1–128)</label>
+            <input id="newSheetRowsInput" type="number" min="1" max="128" value="16" class="w-full bg-studio-950 border border-studio-700 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-indigo-500" />
+          </div>
+        `,
+        actions: [
+          { label: 'Cancel', style: 'secondary', onClick: closeModal },
+          {
+            label: 'Create Blank Sheet',
+            style: 'primary',
+            onClick: () => {
+              const val = parseInt(document.getElementById('newSheetRowsInput').value, 10) || 16;
+              state.rows = Math.max(1, Math.min(128, val));
+              masterCanvas.width = SHEET_WIDTH;
+              masterCanvas.height = state.rows * ICON_SIZE;
+              masterCtx.clearRect(0, 0, SHEET_WIDTH, masterCanvas.height);
+              state.selectedIndex = 0;
+              saveUndoSnapshot();
+              updateDimensionsUI();
+              renderDisplayCanvas();
+              updateInspector();
+              closeModal();
+              showToast(`Created blank ${SHEET_WIDTH}×${state.rows * ICON_SIZE}px sheet`);
+            }
+          }
+        ]
+      });
+    });
+
+    document.getElementById('btnClearCache').addEventListener('click', () => {
+      openModal({
+        title: 'Reset Browser Cache?',
+        desc: 'This will erase the locally cached IconSet.png progress in your browser and reset to the starter sheet.',
+        actions: [
+          { label: 'Cancel', style: 'secondary', onClick: closeModal },
+          {
+            label: 'Clear Cache & Reset',
+            style: 'primary',
+            onClick: async () => {
+              await clearWorkspaceCache();
+              drawStarterSampleIcons();
+              state.selectedIndex = 0;
+              saveUndoSnapshot(true);
+              updateDimensionsUI();
+              renderDisplayCanvas();
+              updateInspector();
+              closeModal();
+              showToast('Browser cache cleared');
+            }
+          }
+        ]
+      });
+    });
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modalBackdrop')) closeModal();
+    });
+
+    // Zoom & Overlay Toggles
+    document.querySelectorAll('.zoom-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.zoom = parseInt(btn.dataset.zoom, 10) || 2;
+        syncViewTogglesUI();
+        renderDisplayCanvas();
+        scheduleAutoSave();
+      });
+    });
+
+    document.getElementById('btnToggleGrid').addEventListener('click', () => {
+      state.showGrid = !state.showGrid;
+      syncViewTogglesUI();
+      renderDisplayCanvas();
+      scheduleAutoSave();
+    });
+
+    document.getElementById('btnToggleNumbers').addEventListener('click', () => {
+      state.showNumbers = !state.showNumbers;
+      syncViewTogglesUI();
+      renderDisplayCanvas();
+      scheduleAutoSave();
+    });
+
+    document.getElementById('btnToggleChecker').addEventListener('click', () => {
+      state.showChecker = !state.showChecker;
+      syncViewTogglesUI();
+      scheduleAutoSave();
+    });
+
+    // Jump to Index & Scroll Helpers
+    document.getElementById('btnJumpGo').addEventListener('click', () => {
+      const val = parseInt(document.getElementById('jumpIndexInput').value, 10);
+      if (!isNaN(val)) scrollToSlot(val);
+    });
+    document.getElementById('jumpIndexInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const val = parseInt(e.target.value, 10);
+        if (!isNaN(val)) scrollToSlot(val);
+      }
+    });
+    document.getElementById('btnScrollTop').addEventListener('click', () => {
+      canvasScrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('btnScrollBottom').addEventListener('click', () => {
+      canvasScrollContainer.scrollTo({ top: canvasScrollContainer.scrollHeight, behavior: 'smooth' });
+    });
+
+    // Row Management Controls
+    document.getElementById('btnAddRowBottom').addEventListener('click', () => {
+      resizeSheetRows(state.rows + 1, true);
+      showToast(`Added row (${state.rows} total rows)`);
+    });
+    document.getElementById('btnAddRowSidebar').addEventListener('click', () => {
+      resizeSheetRows(state.rows + 1, true);
+      showToast(`Added row (${state.rows} total rows)`);
+    });
+    document.getElementById('btnRemoveBottomRow').addEventListener('click', () => {
+      if (state.rows <= 1) {
+        showToast('Sheet must have at least 1 row.', 'error');
+        return;
+      }
+      resizeSheetRows(state.rows - 1, true);
+      showToast(`Removed bottom row (${state.rows} remaining)`);
+    });
+    document.getElementById('btnInsertRowAbove').addEventListener('click', () => {
+      const currentRow = Math.floor(state.selectedIndex / COLS);
+      insertRowAt(currentRow);
+    });
+    document.getElementById('btnDeleteSelectedRow').addEventListener('click', () => {
+      const currentRow = Math.floor(state.selectedIndex / COLS);
+      deleteRowAt(currentRow);
+    });
+    document.getElementById('btnTrimEmptyRows').addEventListener('click', trimTrailingEmptyRows);
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        redo();
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        exitSwapMode();
+        closeModal();
+        return;
+      }
+
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        e.preventDefault();
+        clearSlot(state.selectedIndex);
+        return;
+      }
+
+      if (e.key.toLowerCase() === 'g') {
+        state.showGrid = !state.showGrid;
+        syncViewTogglesUI();
+        renderDisplayCanvas();
+        scheduleAutoSave();
+        return;
+      }
+
+      const maxSlots = state.rows * COLS;
+      let nextIdx = null;
+      if (e.key === 'ArrowRight') nextIdx = Math.min(maxSlots - 1, state.selectedIndex + 1);
+      else if (e.key === 'ArrowLeft') nextIdx = Math.max(0, state.selectedIndex - 1);
+      else if (e.key === 'ArrowDown') nextIdx = Math.min(maxSlots - 1, state.selectedIndex + COLS);
+      else if (e.key === 'ArrowUp') nextIdx = Math.max(0, state.selectedIndex - COLS);
+
+      if (nextIdx !== null) {
+        e.preventDefault();
+        scrollToSlot(nextIdx);
+        scheduleAutoSave();
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
